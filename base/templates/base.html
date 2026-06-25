@@ -1,0 +1,31 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="{{ lang_code|default:'pl' }}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}Mówiłaś mi — OSTR{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+</head>
+<body>
+  <nav class="menu">
+    <ul>
+      <li><a href="{% url 'homepage' %}" class="{% if active == 'pl' %}active{% endif %}">Polski</a></li>
+      <li><a href="{% url 'lyric_en' %}" class="{% if active == 'en' %}active{% endif %}">English</a></li>
+      <li><a href="{% url 'lyric_fr' %}" class="{% if active == 'fr' %}active{% endif %}">Français</a></li>
+      <li><a href="{% url 'lyric_de' %}" class="{% if active == 'de' %}active{% endif %}">Deutsch</a></li>
+      <li><a href="{% url 'lyric_es' %}" class="{% if active == 'es' %}active{% endif %}">Español</a></li>
+    </ul>
+  </nav>
+
+  <main class="stage">
+    <article class="card">
+      <p class="eyebrow">{% block eyebrow %}OSTR — Mówiłaś mi{% endblock %}</p>
+      <h1 class="lyric">{% block lyric %}{% endblock %}</h1>
+      <p class="hint">{% block hint %}Wybierz język w menu powyżej.{% endblock %}</p>
+    </article>
+  </main>
+
+  <footer class="footer">OSTR — Mówiłaś mi</footer>
+</body>
+</html>
